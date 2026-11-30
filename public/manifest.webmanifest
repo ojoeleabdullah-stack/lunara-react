@@ -1,0 +1,10 @@
+{
+  "name": "LUNARA Grassroots Football",
+  "short_name": "LUNARA",
+  "description": "Grassroots football operations and fan engagement",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#081a35",
+  "icons": []
+}

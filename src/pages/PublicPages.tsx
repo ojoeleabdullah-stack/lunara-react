@@ -1,0 +1,9 @@
+import { useParams, Link } from "react-router-dom";
+import { PageHeading, Tag } from "../components/UI";
+import type { Tournament } from "../lib/types";
+export default function PublicPages({tournaments}:{tournaments:Tournament[]}) {
+ const {slug}=useParams(); const t=tournaments.find(x=>x.slug===slug) ?? tournaments[0];
+ if(slug && !t)return <p>Public tournament not found.</p>;
+ const team=(id:string)=>t?.teams.find(x=>x.id===id)?.name??"TBD";
+ return <><PageHeading eyebrow="SHAREABLE TOURNAMENT PAGES" title="Public pages" description="Preview what fans, sponsors and teams can see without signing in."/><div className="public-preview"><div className="public-cover"><span className="public-kicker">LUNARA PRESENTS</span><div className="public-trophy">🏆</div><h2>{t?.name??"Tournament title"}</h2><p>{t?.venue} · {t?.startDate}</p><Tag tone="green">Tournament centre</Tag></div><div className="public-body"><div className="public-tabs"><b>Overview</b><span>Fixtures & results</span><span>Standings</span><span>Top scorers</span></div><h3>Fixtures & results</h3>{t?.matches.map(m=><div className="fixture-row" key={m.id}><span className="round">R{m.round}</span><b>{team(m.homeId)}</b><strong>{m.homeScore??"–"} : {m.awayScore??"–"}</strong><b>{team(m.awayId)}</b><Tag tone={m.status==="completed"?"green":"grey"}>{m.status}</Tag></div>)}{!t?.matches.length&&<p className="muted">Fixtures will appear here when the organizer publishes them.</p>}<div className="share-strip"><span>Share this tournament with your community</span><button className="btn primary small" onClick={()=>navigator.clipboard?.writeText(`${location.origin}/public/${t?.slug}`)}>Copy link</button><a className="btn secondary small" href={`https://wa.me/?text=${encodeURIComponent("Follow "+t?.name+" on LUNARA")}`} target="_blank" rel="noreferrer">Share on WhatsApp</a></div></div></div><p className="muted"><Link to="/">← Return to organizer workspace</Link></p></>;
+}
